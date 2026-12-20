@@ -1,0 +1,8 @@
+{
+  "scope": "目录镜像差量计划器：比对源与目标文件清单，计算新增/更新/跳过/删除数，并执行最大删除安全护栏。",
+  "domain": "源目标条目交集与差集、delete_extra 开关及 max_deletes 安全上限组合。",
+  "mutant": [
+    "deletes > max_deletes",
+    "deletes >= max_deletes"
+  ]
+}
