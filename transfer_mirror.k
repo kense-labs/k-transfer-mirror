@@ -1,6 +1,6 @@
 namespace transfer_mirror;
 import std;
-import .internal.core;
+import .internal.transfer_mirror_core;
 
 struct MirrorPlan {
     ok:      bool = false,
@@ -25,7 +25,7 @@ fn plan_mirror(
 ) -> MirrorPlan {
     var sk: u64[16] = [0; 16]; var sv: u64[16] = [0; 16]; var sc: i64 = 0;
     var dk: u64[16] = [0; 16]; var dv: u64[16] = [0; 16]; var dc: i64 = 0;
-    if max_deletes < 0 || !core::parse_inv(src_inv, sk, sv, sc) || !core::parse_inv(dst_inv, dk, dv, dc) {
+    if max_deletes < 0 || !transfer_mirror_core::parse_inv(src_inv, sk, sv, sc) || !transfer_mirror_core::parse_inv(dst_inv, dk, dv, dc) {
         return MirrorPlan { ok: false, rc: 1, .. };
     }
     var ups: i64 = 0;

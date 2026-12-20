@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_mirror_core;
 import std;
 
 fn hash_line_key(line: const u8[:], colon: i64) -> u64 {
