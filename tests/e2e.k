@@ -17,5 +17,11 @@ fn main() {
     // 03: delete_extra=false skips deletions
     let r2 = transfer_mirror::plan_mirror(src, dst, false, 0);
     assert(r2.ok && r2.deletes == 0 && r2.uploads == 2);
+    // diagnostic coverage
+    assert(transfer_mirror::mirror_diagnostic(0) == "ok");
+    assert(transfer_mirror::mirror_diagnostic(1) == "malformed_inventory_entry");
+    assert(transfer_mirror::mirror_diagnostic(2) == "delete_safety_limit_exceeded");
+    assert(transfer_mirror::mirror_diagnostic(99) == "unknown_mirror_error");
+    assert(transfer_mirror::mirror_diagnostic(-1) == "unknown_mirror_error");
     print("E2E OK");
 }
