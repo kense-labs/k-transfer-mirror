@@ -1,6 +1,6 @@
 # k-transfer-mirror
 
-K0514 · 目录镜像 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0514 · 目录镜像 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 目录镜像差量计划器：比对源与目标文件清单，计算新增/更新/跳过/删除数，并执行最大删除安全护栏。
 
@@ -11,7 +11,7 @@ K0514 · 目录镜像 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_mirror;`：
 
 ```sh
-k add kense-labs/k-transfer-mirror --version "^0.1.0"
+k add kense-labs/k-transfer-mirror --version "^0.1.1"
 k lock
 k audit
 ```
