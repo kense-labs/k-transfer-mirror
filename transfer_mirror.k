@@ -10,14 +10,14 @@ struct MirrorPlan {
     deletes: i64  = 0,
 }
 
-fn mirror_diagnostic(rc: i64) -> const u8[:] {
+inline fn mirror_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_inventory_entry"; }
     if rc == 2 { return "delete_safety_limit_exceeded"; }
     return "unknown_mirror_error";
 }
 
-fn plan_mirror(
+inline fn plan_mirror(
     src_inv:      const u8[:],
     dst_inv:      const u8[:],
     delete_extra: bool,
@@ -34,9 +34,9 @@ fn plan_mirror(
         var found = false;
         var same = false;
         for j in dc {
-            if dk[j] == sk[i] {
+            if dk[(j) & 15] == sk[(i) & 15] {
                 found = true;
-                same = dv[j] == sv[i];
+                same = dv[(j) & 15] == sv[(i) & 15];
                 break;
             }
         }
@@ -46,7 +46,7 @@ fn plan_mirror(
     if delete_extra {
         for j in dc {
             var in_src = false;
-            for i in sc { if sk[i] == dk[j] { in_src = true; break; } }
+            for i in sc { if sk[(i) & 15] == dk[(j) & 15] { in_src = true; break; } }
             if !in_src { deletes += 1; }
         }
         if deletes > max_deletes {
